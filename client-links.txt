@@ -1,0 +1,2 @@
+VLESS over WebSocket, no TLS:
+vless://885e8229-14bd-4e53-985c-33f96015ca43@example.com:8843?encryption=none&security=none&type=ws&path=%2Fvless#shoes-vless-ws-none

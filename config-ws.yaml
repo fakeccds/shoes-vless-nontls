@@ -1,0 +1,17 @@
+- address: "0.0.0.0:8843"
+  transport: tcp
+  protocol:
+    type: websocket
+    targets:
+      - matching_path: "/vless"
+        protocol:
+          type: vless
+          user_id: "885e8229-14bd-4e53-985c-33f96015ca43"
+          udp_enabled: true
+  rules:
+    - masks: "0.0.0.0/0"
+      action: allow
+      client_chain: direct
+    - masks: "::/0"
+      action: allow
+      client_chain: direct
