@@ -5,7 +5,7 @@ ARG CONFIG_TYPE=ws
 
 FROM alpine:3.20 AS downloader
 
-ARG TARGETARCH
+ARG TARGETARCH=amd64
 ARG SHOES_VERSION
 
 RUN apk add --no-cache ca-certificates curl tar
@@ -29,8 +29,11 @@ RUN apk add --no-cache ca-certificates
 
 COPY --from=downloader /usr/local/bin/shoes /usr/local/bin/shoes
 COPY config-${CONFIG_TYPE}.yaml /etc/shoes/config.yaml
+COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
+
+RUN chmod 0755 /usr/local/bin/docker-entrypoint.sh
 
 EXPOSE 8843
 
-ENTRYPOINT ["/usr/local/bin/shoes"]
+ENTRYPOINT ["/usr/local/bin/docker-entrypoint.sh"]
 CMD ["/etc/shoes/config.yaml"]
